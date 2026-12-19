@@ -1,0 +1,15 @@
+# This repo is public, and most of this folder is downloaded models whose
+# licences may not allow sharing them. Only what is listed here is tracked.
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/Cargo.toml
+!/Cargo.lock
+!/justfile
+!/rust-toolchain.toml
+!/cities/
+!/crates/
+!/scripts/
+target/
+.DS_Store
