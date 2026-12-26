@@ -27,6 +27,21 @@ Its points are lightmath's `Vec2`. A game that uses lightmath itself must pin
 the same lightrender revision as `crates/lightcity/Cargo.toml`, or the two
 `Vec2` types won't match.
 
+`lightcity` also cuts an outline into boxes that block (`boxes`), and shapes
+the Opera House and the Harbour Bridge (`sights`), which the maps mark only
+with an axis.
+
+### Sydney, drawn
+
+The `cityart` crate holds Sydney's ground and skyline and one Opera House
+shell as a model file for lightrender, about 2 MB, and a shader for the walls
+of low buildings. The model holds every building `lightcity::sydney::in_model`
+does. The game draws the rest: lower buildings, trees, and the parts from
+`lightcity::sights`.
+
+`cityart` embeds the file as bytes. A web game that fetches it instead writes
+those bytes into its site as it builds.
+
 Any other game copies `cities/<name>.json` into its own repository.
 
 ## Quaternius models
@@ -57,6 +72,7 @@ folder stays out until it is added there.
 just check               # every gate a commit must pass
 just bake [landmark]     # fetch a city again from OpenStreetMap
 just export              # write the cities' JSON again
+just props               # draw Sydney again, after its map changes
 just quaternius [sets]   # the same as scripts/fetch-quaternius.sh
 ```
 

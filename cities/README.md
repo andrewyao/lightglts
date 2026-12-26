@@ -78,7 +78,7 @@ building they belong to.
 - Real heights for some buildings. One with no height or storey count in
   OpenStreetMap stands 9 m tall.
 - Shapes for the Sydney Opera House and the Harbour Bridge. `icons` gives
-  only where each stands.
+  only where each stands, and `lightcity::sights` builds them in Rust.
 
 ## Licence
 
@@ -97,4 +97,5 @@ repository root:
 ```sh
 just bake [landmark]   # fetch from OpenStreetMap again, and write both
 just export            # write the JSON again from the .bin files
+just props             # after sydney.bin changes, draw its model again
 ```

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/lightcity", "crates/osmbake"]
+members = ["crates/cityart", "crates/lightcity", "crates/osmbake"]
 
 [workspace.package]
 edition = "2024"
@@ -15,3 +15,7 @@ missing_debug_implementations = "warn"
 dbg_macro = "warn"
 todo = "warn"
 unimplemented = "warn"
+
+# The baker's test paints whole textures, which takes far longer unoptimised.
+[profile.test]
+opt-level = 2

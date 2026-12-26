@@ -2,8 +2,11 @@
 //! heights, roads, parks, water, and street trees, in metres round a
 //! landmark. `cities/README.md` describes what each field means.
 //!
-//! This is the map only. How a city looks, at what scale, and what blocks
-//! the way belong to the game. `crates/osmbake` makes the maps.
+//! Beside the maps are the parts every game needs to build one: `boxes` cuts
+//! an outline into boxes that block, `sights` shapes the famous structures,
+//! and `sydney` says which buildings `crates/cityart`'s baked model holds.
+//! Colours, cover, and what is in play belong to the game. `crates/osmbake`
+//! makes the maps.
 //!
 //! ```
 //! use lightcity::{Landmark, Streets, baked};
@@ -14,6 +17,11 @@
 //! Map data © OpenStreetMap contributors, under the ODbL. Show that credit
 //! in any game that uses it.
 
+mod cut;
+pub mod sights;
+pub mod sydney;
+
+pub use cut::boxes;
 pub use lightmath::geom::Vec2;
 use serde::{Deserialize, Serialize};
 
@@ -259,6 +267,50 @@ impl Streets {
         }
     }
 
+    /// This map with every place times `k` and every height times `up`.
+    pub fn scaled(&self, k: f32, up: f32) -> Streets {
+        let line = |ps: &[Vec2]| ps.iter().map(|&p| p * k).collect();
+        Streets {
+            name: self.name.clone(),
+            play: self.play * k,
+            icons: self
+                .icons
+                .iter()
+                .map(|i| Icon {
+                    sight: i.sight,
+                    a: i.a * k,
+                    b: i.b * k,
+                })
+                .collect(),
+            buildings: self
+                .buildings
+                .iter()
+                .map(|b| Building {
+                    outline: line(&b.outline),
+                    height: b.height * up,
+                    kind: b.kind,
+                })
+                .collect(),
+            roads: self
+                .roads
+                .iter()
+                .map(|r| Road {
+                    line: line(&r.line),
+                    class: r.class,
+                })
+                .collect(),
+            areas: self
+                .areas
+                .iter()
+                .map(|a| Area {
+                    outline: line(&a.outline),
+                    kind: a.kind,
+                })
+                .collect(),
+            trees: line(&self.trees),
+        }
+    }
+
     fn within_limits(&self) -> bool {
         let near = |p: &Vec2| {
             p.x.is_finite()
@@ -351,6 +403,17 @@ mod tests {
         assert_eq!(Streets::decode(&trailing), Err(MapError::Malformed));
         let huge = vec![STREETS_VERSION; MAX_STREETS_BYTES + 1];
         assert_eq!(Streets::decode(&huge), Err(MapError::Malformed));
+    }
+
+    #[test]
+    fn a_scaled_map_keeps_its_shape_and_takes_its_heights_apart() {
+        let s = square().scaled(0.5, 0.25);
+        assert_eq!(s.play, 100.0);
+        assert_eq!(s.buildings[0].outline[2], Vec2::new(25.0, 30.0));
+        assert_eq!(s.buildings[0].height, 5.0);
+        assert_eq!(s.roads[0].line[1], Vec2::new(50.0, 10.0));
+        assert_eq!(s.trees[0], Vec2::new(5.0, 12.5));
+        assert_eq!(s.icons[0].b, Vec2::new(20.0, -40.0));
     }
 
     #[test]

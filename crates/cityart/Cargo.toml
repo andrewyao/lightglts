@@ -1,0 +1,23 @@
+[package]
+name = "cityart"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# The library is only the baked bytes and shader text. The rest is the baker's.
+[dev-dependencies]
+glam = "0.34"
+lightcity = { path = "../lightcity" }
+# The revision the games pin, whose model format this writes.
+lightrender = { git = "https://github.com/andrewyao/lightrender", rev = "fd8b13ce7e9e8059d5c64305084294bd317ca244" }
+png = "0.18"
+
+[lints]
+workspace = true
+
+# Checks that the committed model is what the map bakes to.
+[[example]]
+name = "bake"
+test = true

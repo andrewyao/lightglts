@@ -521,7 +521,7 @@ impl Sea {
                     .map(|(a, b)| a.x + (row - a.y) / (b.y - a.y) * (b.x - a.x))
                     .collect();
                 xs.sort_by(f32::total_cmp);
-                for pair in xs.chunks_exact(2) {
+                for pair in xs.as_chunks::<2>().0 {
                     let first = ((pair[0] + reach) / SEA_CELL - 0.5).ceil().max(0.0) as usize;
                     let last = ((pair[1] + reach) / SEA_CELL - 0.5).floor();
                     if last < 0.0 {

@@ -11,7 +11,7 @@ clippy:
     cargo clippy --workspace --all-targets -- -D warnings
 
 wasm:
-    cargo check -p lightcity --target wasm32-unknown-unknown
+    cargo check -p lightcity -p cityart --target wasm32-unknown-unknown
 
 scripts:
     bash -n scripts/*.sh
@@ -23,6 +23,10 @@ bake landmark="all":
 # Write cities/*.json again from cities/*.bin. No network.
 export landmark="all":
     cargo run -p osmbake -- export {{landmark}}
+
+# Draw Sydney's ground and skyline again from cities/sydney.bin.
+props:
+    cargo run --release -p cityart --example bake -- crates/cityart/assets/sydney.bin
 
 # Download the Quaternius models the games bake from (characters, animals, nature, packs, or all of them).
 quaternius *sets:
